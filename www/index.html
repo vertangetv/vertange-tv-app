@@ -2,135 +2,483 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VERTANGE TV</title>
-<link rel="icon" type="image/png" href="app-icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root{--bg:#07090F;--panel:#0D1120;--gold:#FFD94D;--gold2:#C9A227;--ink:#F5F1E6;--dim:#9AA3B2}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:84px}
-  header{position:sticky;top:0;background:rgba(7,9,15,.92);backdrop-filter:blur(8px);padding:14px 16px 10px;border-bottom:1px solid #1c2338;z-index:5}
-  .brand{display:flex;align-items:center;gap:10px}
-  .vm{width:38px;height:38px;border:2px solid var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:900;font-size:15px}
-  .brand h1{font-size:20px;letter-spacing:1px}
-  .brand h1 span{color:var(--gold)}
-  .onair{margin-left:auto;background:#B3001B;color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:1px}
-  main{padding:16px}
-  .tab{display:none}.tab.active{display:block}
-  .hero{background:linear-gradient(160deg,#141B33,#0A0F1E);border:1px solid var(--gold2);border-radius:16px;padding:18px;margin-bottom:18px}
-  .hero .k{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}
-  .hero h2{font-size:24px;margin:8px 0 6px;line-height:1.15}
-  .hero p{color:var(--dim);font-size:14px;line-height:1.45}
-  .btn{display:inline-block;margin-top:14px;background:var(--gold);color:#111;font-weight:800;padding:11px 20px;border-radius:999px;font-size:14px;border:0}
-  h3.sec{font-size:13px;letter-spacing:2px;color:var(--gold);margin:20px 0 10px}
+  :root{--bg:#07090F;--panel:#0D1120;--panel2:#111830;--gold:#FFD94D;--gold2:#C9A227;--ink:#F5F1E6;--dim:#9AA3B2;--red:#B3001B;--line:#1E2742}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(255,217,77,.22)}
+  html,body{background:var(--bg)}
+  body{color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding-bottom:78px;overscroll-behavior-y:none}
+  img{display:block}
+  button{font-family:inherit}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(7,9,15,.94);backdrop-filter:blur(10px);padding:12px 16px 10px;border-bottom:1px solid #1c2338;display:flex;align-items:center;gap:10px}
+  .vm{width:36px;height:36px;border:2px solid var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:900;font-size:14px;flex:none}
+  .brand{font-size:19px;letter-spacing:1px;font-weight:800}
+  .brand span{color:var(--gold)}
+  .onair{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:1px;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;margin:0 0 6px;cursor:pointer}
+  .hero .art{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,15,.05) 40%,rgba(7,9,15,.92) 92%)}
+  .hero .copy{position:absolute;left:16px;right:16px;bottom:14px}
+  .kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}
+  .hero h2{font-size:23px;line-height:1.16;margin:6px 0 4px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .hero p{color:#D8DCE6;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .watchbtn{display:inline-flex;align-items:center;gap:8px;margin-top:11px;background:var(--gold);color:#111;font-weight:800;padding:11px 22px;border-radius:999px;font-size:14px;border:0}
+  .watchbtn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+  /* ---------- rails ---------- */
+  .railhead{padding:18px 16px 4px}
+  .railhead h3{font-size:15px;letter-spacing:.6px;font-weight:800}
+  .railhead p{color:var(--dim);font-size:12px;margin-top:3px;line-height:1.4}
+  .rail{display:flex;gap:10px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rail::-webkit-scrollbar{display:none}
+  .card{flex:0 0 62vw;max-width:248px;cursor:pointer}
+  .card .thumb{position:relative;border-radius:12px;overflow:hidden;background:var(--panel2);border:1px solid var(--line)}
+  .card .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .card .play{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(7,9,15,.72);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px}
+  .card .dur{position:absolute;left:8px;bottom:8px;background:rgba(7,9,15,.75);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .card h4{font-size:13px;line-height:1.3;margin-top:7px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .meta{color:var(--dim);font-size:11px;margin-top:2px}
+
+  /* ---------- generic views ---------- */
+  .view{display:none}
+  .view.active{display:block}
+  .pad{padding:16px}
+  .secttl{font-size:13px;letter-spacing:2px;color:var(--gold);margin:6px 0 12px;font-weight:800}
+  .backbar{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+  .backbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .backbar h3{font-size:16px;font-weight:800}
+
+  /* shows list */
+  .showrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+  .showrow img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:var(--panel2)}
+  .showrow .t{font-weight:800;font-size:14px;line-height:1.25}
+  .showrow .s{color:var(--dim);font-size:12px;margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .showrow .n{margin-left:auto;color:var(--gold);font-weight:800;font-size:12px;flex:none}
+
+  /* episode grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{background:var(--panel);border:1px solid #1E2742;border-radius:14px;padding:14px;min-height:96px}
-  .card .t{font-weight:800;font-size:15px;line-height:1.25}
-  .card .s{color:var(--dim);font-size:12px;margin-top:5px;line-height:1.4}
-  .card .tag{display:inline-block;margin-top:9px;font-size:10px;font-weight:800;color:#111;background:var(--gold);padding:3px 8px;border-radius:999px;letter-spacing:.5px}
-  .row{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid #1E2742;border-radius:12px;padding:13px 14px;margin-bottom:9px}
+  .grid .card{flex:none;max-width:none;width:auto}
+  .grid .card h4{font-size:12.5px}
+
+  /* detail */
+  .detail .art{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
+  .detail .body{padding:14px 16px}
+  .detail h2{font-size:21px;line-height:1.2}
+  .detail .meta{color:var(--gold);font-size:12px;font-weight:700;margin-top:6px;letter-spacing:.4px}
+  .detail .desc{color:#D8DCE6;font-size:14px;line-height:1.55;margin-top:10px}
+  .detail .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .listbtn{background:var(--panel);border:1px solid var(--gold2);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:999px;font-size:14px;cursor:pointer}
+  .listbtn.on{background:var(--gold);color:#111;border-color:var(--gold)}
+  .badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--dim);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:10px}
+
+  /* player */
+  #playerView{position:fixed;inset:0;background:#000;z-index:80;display:none;flex-direction:column}
+  #playerView.active{display:flex}
+  .pbar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#05060A}
+  .pbar .t{font-size:14px;font-weight:700;flex:1;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .pclose{background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .pstage{flex:1;display:flex;align-items:center;justify-content:center;background:#000;width:100%}
+  .pstage iframe,.pstage video{width:100%;height:100%;max-height:100%;border:0;background:#000}
+  .pstage video{object-fit:contain}
+  .pnote{padding:12px 16px;color:var(--dim);font-size:12.5px;line-height:1.5;background:#05060A}
+
+  /* schedule */
+  .row{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}
   .row .d{font-weight:800;color:var(--gold);font-size:12px;letter-spacing:1px}
-  .row .w{font-size:14px;font-weight:600}
-  .bell{font-size:17px;background:none;border:0;color:var(--gold)}
-  nav{position:fixed;left:0;right:0;bottom:0;background:#0A0E1A;border-top:1px solid #1c2338;display:flex;z-index:5}
-  nav button{flex:1;background:none;border:0;color:var(--dim);padding:10px 0 14px;font-size:11px;font-weight:700;letter-spacing:.5px}
-  nav button.on{color:var(--gold)}
-  nav button i{display:block;font-size:20px;font-style:normal;margin-bottom:3px}
+  .row .w{font-size:14px;font-weight:600;margin-top:2px}
+  .bell{font-size:16px;background:none;border:0;color:var(--gold);padding:6px;cursor:pointer;opacity:.45}
+  .bell.on{opacity:1;background:var(--gold);color:#111;border-radius:50%}
   .note{color:var(--dim);font-size:13px;line-height:1.55}
-  a{color:var(--gold)}
-  .card{cursor:pointer;-webkit-tap-highlight-color:rgba(255,217,77,.25)}
-  .btn{text-decoration:none}
-  .bell.on{background:var(--gold);color:#111;border-radius:50%;padding:6px}
+
+  /* shop */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+  .chip.on{background:var(--gold);color:#111;border-color:var(--gold)}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+  .pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel2)}
+  .pcard .b{padding:10px 11px}
+  .pcard .t{font-size:12.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pcard .p{color:var(--gold);font-size:12.5px;font-weight:800;margin-top:4px}
+  .pcard .p.ask{color:var(--dim);font-weight:600;font-size:11.5px}
+  .shopintro{padding:2px 16px 12px;color:#D8DCE6;font-size:13.5px;line-height:1.55}
+
+  /* product sheet */
+  #productView{position:fixed;inset:0;background:var(--bg);z-index:70;display:none;overflow-y:auto}
+  #productView.active{display:block}
+  .pimg{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel2)}
+  .thumbs{display:flex;gap:8px;padding:10px 16px 0}
+  .thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
+  .thumbs img.on{border-color:var(--gold)}
+  .regbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#1FA855;color:#fff;font-weight:800;padding:14px;border-radius:999px;font-size:15px;border:0;margin-top:16px;cursor:pointer}
+
+  /* bottom nav */
+  nav{position:fixed;left:0;right:0;bottom:0;background:#0A0E1A;border-top:1px solid #1c2338;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;background:none;border:0;color:var(--dim);padding:9px 0 12px;font-size:10.5px;font-weight:700;letter-spacing:.6px;cursor:pointer}
+  nav button.on{color:var(--gold)}
+  nav button i{display:block;font-size:19px;font-style:normal;margin-bottom:3px}
+  .empty{color:var(--dim);font-size:13.5px;padding:8px 16px;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div class="vm">VM</div>
-    <h1>VERTANGE <span>TV</span></h1>
-    <div class="onair">ON AIR</div>
-  </div>
+  <div class="vm">VM</div>
+  <div class="brand">VERTANGE <span>TV</span></div>
+  <div class="onair">ON AIR</div>
 </header>
+
 <main>
-  <!-- WATCH -->
-  <section id="watch" class="tab active">
-    <div class="hero">
-      <div class="k">LATEST PREMIERE · @vertangetv</div>
-      <h2>YORUBA PROVERBS — Ep. 1: The Tree That Will Not Fall</h2>
-      <p>Baba Abati, the blind storyteller of the iroko tree, teaches the young ones: grow deep before you grow tall.</p>
-      <a class="btn" href="https://vertangetv.com">▶ Watch now</a>
-    </div>
-    <h3 class="sec">THE NETWORK</h3>
-    <div class="grid">
-      <div class="card"><div class="t">TOP 10 — Nigeria · USA</div><div class="s">ERIN &amp; XHANGI count down the real charts.</div><span class="tag">FRIDAYS</span></div>
-      <div class="card"><div class="t">KOKO</div><div class="s">Football reviews, UCL nights, Updates &amp; Rumors.</div><span class="tag">ALL WEEK</span></div>
-      <div class="card"><div class="t">THE BIBLE STORIES</div><div class="s">Cinema tellings, one story, one lesson.</div><span class="tag">WEDNESDAYS</span></div>
-      <div class="card"><div class="t">KIKI</div><div class="s">The skateboard champion of Lagos.</div><span class="tag">SATURDAY AM</span></div>
-      <div class="card"><div class="t">OMI TITUN</div><div class="s">The Yoruba river-kingdoms saga.</div><span class="tag">SAT MIDNIGHT</span></div>
-      <div class="card"><div class="t">YORUBA PROVERBS</div><div class="s">Baba Abati's words of wisdom.</div><span class="tag">NEW</span></div>
+  <!-- HOME -->
+  <section id="homeView" class="view active">
+    <div class="hero" id="hero"></div>
+    <div id="favRail"></div>
+    <div id="rails"></div>
+  </section>
+
+  <!-- SHOWS -->
+  <section id="showsView" class="view">
+    <div class="pad">
+      <h3 class="secttl">ALL SHOWS</h3>
+      <div id="showList"></div>
     </div>
   </section>
+
+  <!-- ONE SHOW -->
+  <section id="showView" class="view">
+    <div class="backbar"><button class="backbtn" data-back>‹ Back</button><h3 id="showTitle"></h3></div>
+    <div class="pad" style="padding-top:6px">
+      <p class="note" id="showBlurb" style="margin-bottom:14px"></p>
+      <div class="grid" id="showGrid"></div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detailView" class="view">
+    <div class="backbar"><button class="backbtn" data-back>‹ Back</button><h3>Watch</h3></div>
+    <div class="detail" id="detailBody"></div>
+    <div class="pad">
+      <h3 class="secttl">MORE FROM THIS SHOW</h3>
+      <div class="rail" id="detailRail" style="padding-left:0;padding-right:0"></div>
+    </div>
+  </section>
+
   <!-- SCHEDULE -->
-  <section id="sched" class="tab">
-    <h3 class="sec">WEEKLY GRID</h3>
-    <div class="row"><div><div class="d">MON</div><div class="w">KOKO Weekend Review + Football Book</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">TUE</div><div class="w">KOKO UCL Preview · Bible Stories build</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">WED</div><div class="w">THE BIBLE STORIES premiere</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">THU</div><div class="w">Studio day — Top 10 build</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">FRI</div><div class="w">TOP TEN DAY · Magazine drop</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">SAT</div><div class="w">KIKI (am) · OMI TITUN (midnight)</div></div><button class="bell">🔔</button></div>
-    <div class="row"><div><div class="d">SUN</div><div class="w">KOKO Matchday</div></div><button class="bell">🔔</button></div>
-    <p class="note">Tap 🔔 and premiere alerts land on your phone the moment a show drops.</p>
-  </section>
-  <!-- LIBRARY -->
-  <section id="lib" class="tab">
-    <h3 class="sec">LIBRARY</h3>
-    <div class="grid">
-      <div class="card"><div class="t">HOUSE ON FIRE!</div><div class="s">KOKO · UCL MD3 Reaction</div></div>
-      <div class="card"><div class="t">DANIEL IN THE LIONS' DEN</div><div class="s">Bible Stories · Ep. 3</div></div>
-      <div class="card"><div class="t">GOALS RAIN!</div><div class="s">KOKO · UCL MD3 Analysis</div></div>
-      <div class="card"><div class="t">KIKI — RIO FILM</div><div class="s">Kiki · Ep. 4</div></div>
-      <div class="card"><div class="t">THE TREE THAT WILL NOT FALL</div><div class="s">Yoruba Proverbs · Ep. 1</div></div>
-      <div class="card"><div class="t">3 BIBLE STORIES</div><div class="s">The trilogy compilation</div></div>
+  <section id="schedView" class="view">
+    <div class="pad">
+      <h3 class="secttl">WEEKLY GRID</h3>
+      <div id="schedRows"></div>
+      <p class="note" style="margin-top:12px">Tap the bell to keep a day in mind — your picks are saved on this phone.</p>
     </div>
-    <p class="note" style="margin-top:14px">Full library also lives at <a href="https://vertangetv.com">vertangetv.com</a>.</p>
   </section>
+
   <!-- SHOP -->
-  <section id="shop" class="tab">
-    <h3 class="sec">VERTANGE COUTURE</h3>
-    <div class="hero">
-      <div class="k">CULTURE · MUSIC · STYLE</div>
-      <h2>The Emerald Marina Collection</h2>
-      <p>Waitlist-only couture from the house of VERTANGE. Join the list and be first when the next drop opens.</p>
-      <a class="btn" href="https://vertangetv.com/marina">Join the waitlist</a>
+  <section id="shopView" class="view">
+    <div class="pad" style="padding-bottom:4px">
+      <h3 class="secttl">VERTANGE COUTURE — THE SHOP</h3>
     </div>
-    <h3 class="sec">THE MAGAZINE</h3>
-    <div class="card" data-go="https://vertangetv.com/magazine"><div class="t">VERTANGE ENTERTAINMENT USA</div><div class="s">The First AI Entertainment Magazine — free, numbered issues, new every Friday.</div><span class="tag">READ FREE</span></div>
+    <p class="shopintro" id="shopIntro"></p>
+    <div class="chips" id="shopChips"></div>
+    <p class="shopintro" id="shopBlurb" style="padding-top:0"></p>
+    <div class="pgrid" id="shopGrid"></div>
+    <p class="note" style="padding:16px" id="shopNote"></p>
   </section>
 </main>
+
+<!-- PLAYER -->
+<div id="playerView">
+  <div class="pbar"><button class="pclose" id="playerClose">‹ Back</button><div class="t" id="playerTitle"></div></div>
+  <div class="pstage" id="playerStage"></div>
+  <div class="pnote" id="playerNote"></div>
+</div>
+
+<!-- PRODUCT -->
+<div id="productView">
+  <div class="backbar"><button class="backbtn" id="productBack">‹ Back</button><h3>VERTANGE COUTURE</h3></div>
+  <div id="productBody"></div>
+</div>
+
 <nav>
-  <button class="on" data-t="watch"><i>▶️</i>WATCH</button>
-  <button data-t="sched"><i>🗓️</i>SCHEDULE</button>
-  <button data-t="lib"><i>🎬</i>LIBRARY</button>
-  <button data-t="shop"><i>🛍️</i>SHOP</button>
+  <button class="on" data-tab="home"><i>▶</i>HOME</button>
+  <button data-tab="shows"><i>▦</i>SHOWS</button>
+  <button data-tab="sched"><i>◷</i>SCHEDULE</button>
+  <button data-tab="shop"><i>🛍</i>SHOP</button>
 </nav>
+
+<script src="data.js"></script>
 <script>
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('active');
+(function(){
+"use strict";
+var D = window.VTV_DATA;
+var byId = {}; D.videos.forEach(function(v){ byId[v.id]=v; });
+var groupOf = {}; D.groups.forEach(function(g){ groupOf[g.key]=g; });
+function epsOf(key){ return D.videos.filter(function(v){ return v.show===key; }); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function ph(title){ return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#111830"/><text x="50%" y="46%" font-family="sans-serif" font-size="44" font-weight="900" fill="#FFD94D" text-anchor="middle">VM</text><text x="50%" y="60%" font-family="sans-serif" font-size="17" fill="#9AA3B2" text-anchor="middle">'+String(title||"VERTANGE TV").replace(/[<>&"]/g,"").slice(0,42)+'</text></svg>'); }
+function imgTag(src, title, cls){ return '<img '+(cls?'class="'+cls+'" ':'')+'src="'+esc(src||ph(title))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+ph(title)+'\';">'; }
+
+/* ---------------- navigation (history-backed view stack) ---------------- */
+var VIEWS = ["homeView","showsView","showView","detailView","schedView","shopView"];
+var current = "home";
+function showViewEl(id){
+  VIEWS.forEach(function(x){ document.getElementById(x).classList.toggle("active", x===id); });
   window.scrollTo(0,0);
-}));
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{location.href=c.dataset.go||'https://vertangetv.com';}));
-document.querySelectorAll('.bell').forEach((b,i)=>{
-  const k='vertange-bell-'+i;
-  try{if(localStorage.getItem(k)==='1')b.classList.add('on');}catch(e){}
-  b.addEventListener('click',()=>{
-    b.classList.toggle('on');
-    try{localStorage.setItem(k,b.classList.contains('on')?'1':'0');}catch(e){}
+}
+function setTab(tab){
+  current = tab;
+  document.querySelectorAll("nav button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab); });
+}
+function go(state, replace){
+  var method = replace ? "replaceState" : "pushState";
+  history[method](state, "");
+  render(state);
+}
+function render(state){
+  state = state || {view:"home"};
+  closePlayer(true); closeProduct(true);
+  if(state.view==="home"){ setTab("home"); showViewEl("homeView"); }
+  else if(state.view==="shows"){ setTab("shows"); showViewEl("showsView"); }
+  else if(state.view==="sched"){ setTab("sched"); showViewEl("schedView"); }
+  else if(state.view==="shop"){ setTab("shop"); showViewEl("shopView"); if(state.country) selectCountry(state.country, true); }
+  else if(state.view==="show"){ setTab("shows"); buildShow(state.key); showViewEl("showView"); }
+  else if(state.view==="detail"){ buildDetail(state.id); showViewEl("detailView"); }
+  else if(state.view==="player"){ openPlayer(state.id); }
+  else if(state.view==="product"){ openProduct(state.country, state.idx); }
+}
+window.addEventListener("popstate", function(e){ render(e.state || {view:"home"}); });
+document.querySelectorAll("nav button").forEach(function(b){
+  b.addEventListener("click", function(){ if(current!==b.dataset.tab) go({view:b.dataset.tab}); });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click", function(){ history.back(); }); });
+
+/* ---------------- cards & rails ---------------- */
+function cardHtml(v){
+  var meta = [v.duration, v.status].filter(Boolean).join(" · ");
+  var play = (v.kind==="youtube"||v.kind==="mp4"||v.kind==="social") ? '<span class="play">▶</span>' : "";
+  return '<article class="card" data-open="'+esc(v.id)+'">'
+    + '<div class="thumb">'+imgTag(v.thumb, v.title)+(v.duration?'<span class="dur">'+esc(v.duration)+'</span>':"")+play+'</div>'
+    + '<h4>'+esc(v.title)+'</h4><div class="meta">'+esc(meta)+'</div></article>';
+}
+function railHtml(g){
+  var eps = epsOf(g.key); if(!eps.length) return "";
+  return '<div class="railhead"><h3>'+esc(g.title)+'</h3>'+(g.blurb?'<p>'+esc(g.blurb)+'</p>':"")+'</div>'
+    + '<div class="rail">'+eps.map(cardHtml).join("")+'</div>';
+}
+function bindCards(root){
+  root.querySelectorAll("[data-open]").forEach(function(c){
+    c.addEventListener("click", function(){
+      var v = byId[c.dataset.open];
+      if(v && v.kind==="collection"){ go({view:"shop"}); }
+      else go({view:"detail", id:c.dataset.open});
+    });
+  });
+}
+
+/* ---------------- home ---------------- */
+var hero = byId[D.heroId];
+document.getElementById("hero").innerHTML =
+  imgTag(hero.thumb, hero.title, "art") + '<div class="shade"></div><div class="copy">'
+  + '<div class="kicker">NOW SHOWING · ' + esc((groupOf[hero.show]||{}).title || "VERTANGE TV") + '</div>'
+  + '<h2>'+esc(hero.title)+'</h2><p>'+esc(hero.description)+'</p>'
+  + '<button class="watchbtn" id="heroWatch">▶ Watch now</button> '
+  + '<button class="watchbtn ghost" id="heroInfo">Details</button></div>';
+document.getElementById("heroWatch").addEventListener("click", function(e){ e.stopPropagation(); go({view:"player", id:hero.id}); });
+document.getElementById("heroInfo").addEventListener("click", function(e){ e.stopPropagation(); go({view:"detail", id:hero.id}); });
+
+function favs(){ try{ return JSON.parse(localStorage.getItem("vtv-list")||"[]"); }catch(e){ return []; } }
+function renderFavs(){
+  var ids = favs().filter(function(id){ return byId[id]; });
+  var el = document.getElementById("favRail");
+  if(!ids.length){ el.innerHTML=""; return; }
+  el.innerHTML = '<div class="railhead"><h3>MY LIST</h3><p>Your saved films and episodes.</p></div><div class="rail">'
+    + ids.map(function(id){ return cardHtml(byId[id]); }).join("") + '</div>';
+  bindCards(el);
+}
+document.getElementById("rails").innerHTML = D.groups.map(railHtml).join("");
+bindCards(document.getElementById("rails"));
+renderFavs();
+
+/* ---------------- shows ---------------- */
+document.getElementById("showList").innerHTML = D.groups.filter(function(g){ return epsOf(g.key).length; }).map(function(g){
+  var eps = epsOf(g.key);
+  var cover = (eps[0] && eps[0].thumb) || g.cover;
+  return '<div class="showrow" data-show="'+esc(g.key)+'">'+imgTag(cover, g.title)
+    + '<div><div class="t">'+esc(g.title)+'</div><div class="s">'+esc(g.blurb)+'</div></div>'
+    + '<div class="n">'+eps.length+' ›</div></div>';
+}).join("");
+document.querySelectorAll("[data-show]").forEach(function(r){
+  r.addEventListener("click", function(){ go({view:"show", key:r.dataset.show}); });
+});
+function buildShow(key){
+  var g = groupOf[key]; if(!g) return;
+  document.getElementById("showTitle").textContent = g.title;
+  document.getElementById("showBlurb").textContent = g.blurb || "";
+  var grid = document.getElementById("showGrid");
+  grid.innerHTML = epsOf(key).map(cardHtml).join("");
+  bindCards(grid);
+}
+
+/* ---------------- detail ---------------- */
+var detailId = null;
+function buildDetail(id){
+  var v = byId[id]; if(!v) return; detailId = id;
+  var g = groupOf[v.show] || {};
+  var inList = favs().indexOf(id) >= 0;
+  var watchLabel = v.kind==="collection" ? "View the collection" : (v.kind==="social" && !v.play ? "Social exclusive" : "▶ Watch now");
+  document.getElementById("detailBody").innerHTML =
+    imgTag(v.thumb, v.title, "art")
+    + '<div class="body"><div class="kicker">'+esc(g.title||"VERTANGE TV")+'</div>'
+    + '<h2>'+esc(v.title)+'</h2>'
+    + '<div class="meta">'+esc([v.duration, v.status].filter(Boolean).join(" · "))+'</div>'
+    + '<p class="desc">'+esc(v.description)+'</p>'
+    + (v.kind==="social" && !v.play ? '<span class="badge">This episode lives on our social channels — @vertange on TikTok.</span>' : "")
+    + '<div class="actions">'
+    + (v.kind==="social" && !v.play ? "" : '<button class="watchbtn" id="dWatch" style="margin-top:0">'+watchLabel+'</button>')
+    + '<button class="listbtn'+(inList?" on":"")+'" id="dList">'+(inList?"✓ In My List":"+ My List")+'</button>'
+    + '</div></div>';
+  var w = document.getElementById("dWatch");
+  if(w) w.addEventListener("click", function(){
+    if(v.kind==="collection") go({view:"shop"});
+    else go({view:"player", id:v.id});
+  });
+  document.getElementById("dList").addEventListener("click", function(){
+    var list = favs(); var i = list.indexOf(id);
+    if(i>=0) list.splice(i,1); else list.unshift(id);
+    try{ localStorage.setItem("vtv-list", JSON.stringify(list)); }catch(e){}
+    renderFavs(); buildDetail(id); showViewEl("detailView");
+  });
+  var rail = document.getElementById("detailRail");
+  rail.innerHTML = epsOf(v.show).filter(function(x){ return x.id!==id; }).map(cardHtml).join("") || '<p class="empty">No other episodes yet.</p>';
+  bindCards(rail);
+}
+
+/* ---------------- player ---------------- */
+var playerOpen = false;
+function ytEmbed(id){ return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1"; }
+function openPlayer(id){
+  var v = byId[id]; if(!v) return;
+  var stage = document.getElementById("playerStage");
+  var note = document.getElementById("playerNote");
+  document.getElementById("playerTitle").textContent = v.title;
+  var html = "", n = "";
+  if(v.kind==="youtube"){
+    html = '<iframe src="'+ytEmbed(v.play)+'" title="'+esc(v.title)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    n = "Playing inside the VERTANGE TV app.";
+  } else if(v.kind==="mp4"){
+    html = '<video src="'+esc(v.play)+'" poster="'+esc(v.thumb)+'" controls autoplay playsinline></video>';
+    n = "Streaming inside the VERTANGE TV app.";
+  } else if(v.kind==="social" && v.play){
+    html = '<iframe src="'+esc(v.play)+'" title="'+esc(v.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    n = "Playing inside the VERTANGE TV app.";
+  } else {
+    html = '<div style="padding:24px;text-align:center;color:#9AA3B2;font-size:14px;line-height:1.6">This episode is a social exclusive.<br>Find it on @vertange on TikTok.</div>';
+  }
+  stage.innerHTML = html; note.textContent = n;
+  document.getElementById("playerView").classList.add("active");
+  playerOpen = true;
+}
+function closePlayer(silent){
+  if(!playerOpen && !document.getElementById("playerView").classList.contains("active")) return;
+  document.getElementById("playerStage").innerHTML = "";
+  document.getElementById("playerView").classList.remove("active");
+  playerOpen = false;
+}
+document.getElementById("playerClose").addEventListener("click", function(){ history.back(); });
+
+/* ---------------- schedule ---------------- */
+document.getElementById("schedRows").innerHTML = D.schedule.map(function(r, i){
+  return '<div class="row"><div><div class="d">'+esc(r.day)+'</div><div class="w">'+esc(r.shows)+'</div></div>'
+    + '<button class="bell" data-bell="'+i+'">🔔</button></div>';
+}).join("");
+document.querySelectorAll("[data-bell]").forEach(function(b){
+  var k = "vtv-bell-"+b.dataset.bell;
+  try{ if(localStorage.getItem(k)==="1") b.classList.add("on"); }catch(e){}
+  b.addEventListener("click", function(){
+    b.classList.toggle("on");
+    try{ localStorage.setItem(k, b.classList.contains("on")?"1":"0"); }catch(e){}
   });
 });
+
+/* ---------------- shop ---------------- */
+document.getElementById("shopIntro").textContent = D.shop.intro;
+document.getElementById("shopNote").textContent = D.shop.note;
+var shopCountry = D.shop.countries[0].key;
+document.getElementById("shopChips").innerHTML = D.shop.countries.map(function(c){
+  return '<button class="chip" data-country="'+esc(c.key)+'">'+esc(c.name)+'</button>';
+}).join("");
+document.querySelectorAll("[data-country]").forEach(function(ch){
+  ch.addEventListener("click", function(){ selectCountry(ch.dataset.country); });
+});
+function selectCountry(key, silent){
+  shopCountry = key;
+  var c = D.shop.countries.filter(function(x){ return x.key===key; })[0]; if(!c) return;
+  document.querySelectorAll("[data-country]").forEach(function(ch){ ch.classList.toggle("on", ch.dataset.country===key); });
+  document.getElementById("shopBlurb").textContent = c.blurb;
+  var grid = document.getElementById("shopGrid");
+  grid.innerHTML = c.products.map(function(p, i){
+    return '<div class="pcard" data-prod="'+i+'">'+imgTag(p.imgs[0], p.name)
+      + '<div class="b"><div class="t">'+esc(p.name)+'</div>'
+      + (p.price ? '<div class="p">'+esc(p.price)+'</div>' : '<div class="p ask">Price on enquiry</div>')
+      + '</div></div>';
+  }).join("");
+  grid.querySelectorAll("[data-prod]").forEach(function(card){
+    card.addEventListener("click", function(){ go({view:"product", country:key, idx:+card.dataset.prod}); });
+  });
+}
+selectCountry(shopCountry, true);
+
+/* ---------------- product ---------------- */
+var productOpenFlag = false;
+function openProduct(country, idx){
+  var c = D.shop.countries.filter(function(x){ return x.key===country; })[0]; if(!c) return;
+  var p = c.products[idx]; if(!p) return;
+  var body = document.getElementById("productBody");
+  body.innerHTML =
+    '<img class="pimg" id="pMain" src="'+esc(p.imgs[0])+'" alt="" onerror="this.onerror=null;this.src=\''+ph(p.name)+'\';">'
+    + (p.imgs.length>1 ? '<div class="thumbs">'+p.imgs.map(function(im, i){ return '<img src="'+esc(im)+'" data-th="'+i+'" class="'+(i===0?"on":"")+'" alt="">'; }).join("")+'</div>' : "")
+    + '<div class="pad"><div class="kicker">'+esc(c.name.toUpperCase())+' EDITION</div>'
+    + '<h2 style="font-size:20px;line-height:1.25;margin-top:6px">'+esc(p.name)+'</h2>'
+    + (p.price ? '<div style="color:var(--gold);font-weight:800;font-size:17px;margin-top:8px">'+esc(p.price)+'</div>' : '<div class="note" style="margin-top:8px">Price on enquiry — register your interest and we confirm personally.</div>')
+    + '<p class="desc" style="color:#D8DCE6;font-size:14px;line-height:1.55;margin-top:10px">'+esc(p.desc)+'</p>'
+    + '<button class="regbtn" id="regBtn">Register interest on WhatsApp</button>'
+    + '<p class="note" style="margin-top:12px">No payment now. We confirm with you personally before any payment is taken. Minimum order 25 units per item; shipping calculated separately.</p></div>';
+  body.querySelectorAll("[data-th]").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.getElementById("pMain").src = p.imgs[+t.dataset.th];
+      body.querySelectorAll("[data-th]").forEach(function(x){ x.classList.toggle("on", x===t); });
+    });
+  });
+  document.getElementById("regBtn").addEventListener("click", function(){
+    var msg = "Hello VERTANGE COUTURE, I am interested in: " + p.name + (p.price ? " (" + p.price + ")" : "") + " — " + c.name + " Edition. Please confirm details.";
+    window.open("https://wa.me/" + D.shop.whatsapp + "?text=" + encodeURIComponent(msg), "_system");
+  });
+  document.getElementById("productView").classList.add("active");
+  productOpenFlag = true;
+  window.scrollTo(0,0);
+}
+function closeProduct(silent){
+  if(!productOpenFlag) return;
+  document.getElementById("productView").classList.remove("active");
+  productOpenFlag = false;
+}
+document.getElementById("productBack").addEventListener("click", function(){ history.back(); });
+
+/* ---------------- link guard: browsing never leaves the app ---------------- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("a[href]") : null;
+  if(!a) return;
+  var href = a.getAttribute("href") || "";
+  if(/^https?:\/\//i.test(href) && href.indexOf("https://wa.me/")!==0){ e.preventDefault(); }
+}, true);
+
+render({view:"home"});
+history.replaceState({view:"home"}, "");
+})();
 </script>
 </body>
 </html>
