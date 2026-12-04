@@ -1,5 +1,1 @@
-{
-  "appId": "com.vertangetv.app",
-  "appName": "VERTANGE TV",
-  "webDir": "www"
-}
+{"android":{"allowMixedContent":false,"backgroundColor":"#07090F"},"appId":"com.vertangetv.app","appName":"VERTANGE TV","backgroundColor":"#07090F","server":{"androidScheme":"https","cleartext":false},"webDir":"www"}
